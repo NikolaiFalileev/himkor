@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worldchem: Russian Market Entry Strategy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F3F4F6;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 40vh;
+        }
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+                max-height: 50vh;
+            }
+        }
+        .kpi-card {
+            background-color: #FFFFFF;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            border-left: 5px solid #00A9E0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+        }
+        .kpi-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #071013;
+        }
+        .kpi-label {
+            font-size: 1rem;
+            color: #6B7280;
+            margin-top: 0.5rem;
+        }
+        .flowchart-node {
+            background-color: white;
+            border: 2px solid #00A9E0;
+            color: #071013;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .flowchart-arrow {
+            font-size: 2rem;
+            color: #00A9E0;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0.5rem 0;
+        }
+        .competitor-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-[#071013]">WORLDCHEM</h1>
+            <h2 class="text-xl font-semibold text-[#00A9E0]">Strategic Plan: Russian Market</h2>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="intro" class="text-center mb-12">
+            <h2 class="text-4xl font-extrabold text-[#071013] mb-4">Unlocking Russia: A Multi-Vector Strategy for Worldchem</h2>
+            <p class="max-w-3xl mx-auto text-lg text-gray-600">
+                This infographic presents a comprehensive analysis and roadmap for the Korean company Worldchem to enter the Russian market. The strategy is based on the company's unique competencies, including its hidden strength in the B2B segment, and is adapted to current market trends and the competitive environment in Russia.
+            </p>
+        </section>
+
+        <section id="swot" class="mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-2xl font-bold text-center mb-6 text-[#071013]">SWOT Analysis: Positioning in the Russian Market</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-green-100 p-4 rounded-lg border-l-4 border-green-500">
+                        <h4 class="font-bold text-lg text-green-800 mb-2">Strengths</h4>
+                        <ul class="list-disc list-inside text-green-700 space-y-1">
+                            <li>Dual competence (B2C/B2B)</li>
+                            <li>Powerful R&D and experience in OEM/ODM</li>
+                            <li>Alignment with the "Green Chemistry" trend</li>
+                            <li>International certificates (ISO, GMP)</li>
+                            <li>Positive "K-Brand" effect</li>
+                        </ul>
+                    </div>
+                    <div class="bg-red-100 p-4 rounded-lg border-l-4 border-red-500">
+                        <h4 class="font-bold text-lg text-red-800 mb-2">Weaknesses</h4>
+                        <ul class="list-disc list-inside text-red-700 space-y-1">
+                            <li>Zero brand recognition in Russia</li>
+                            <li>No local distribution</li>
+                            <li>Potentially uncompetitive price for finished products</li>
+                        </ul>
+                    </div>
+                    <div class="bg-blue-100 p-4 rounded-lg border-l-4 border-blue-500">
+                        <h4 class="font-bold text-lg text-blue-800 mb-2">Opportunities</h4>
+                        <ul class="list-disc list-inside text-blue-700 space-y-1">
+                            <li>Growing demand for eco-friendly products</li>
+                            <li>Boom in the Private Label market</li>
+                            <li>Acute need for imported raw materials by Russian manufacturers</li>
+                            <li>Developed E-commerce channels</li>
+                        </ul>
+                    </div>
+                    <div class="bg-yellow-100 p-4 rounded-lg border-l-4 border-yellow-500">
+                        <h4 class="font-bold text-lg text-yellow-800 mb-2">Threats</h4>
+                        <ul class="list-disc list-inside text-yellow-700 space-y-1">
+                            <li>High competition (global and local players)</li>
+                            <li>Complex regulatory barriers (certification)</li>
+                            <li>Currency volatility and logistical risks</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="market-trends" class="mb-12">
+            <h3 class="text-3xl font-bold text-center mb-8 text-[#071013]">Key Trends of the Russian Market</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="kpi-card border-[#00A9E0]">
+                    <div class="kpi-value">>50%</div>
+                    <div class="kpi-label">of Russian manufacturers depend on imported raw materials</div>
+                    <p class="text-sm text-gray-500 mt-2">Creates a direct B2B opportunity for supplying chemical bases.</p>
+                </div>
+                <div class="kpi-card border-[#F44174]">
+                    <div class="kpi-value">>15%</div>
+                    <div class="kpi-label">Share of Private Labels in the FMCG market</div>
+                    <p class="text-sm text-gray-500 mt-2">Opens a niche for OEM/ODM partnerships with retailers.</p>
+                </div>
+                 <div class="kpi-card border-[#FFC700]">
+                    <div class="kpi-value">+4.5 pp</div>
+                    <div class="kpi-label">Growth in online sales of laundry detergents</div>
+                    <p class="text-sm text-gray-500 mt-2">Marketplaces are an effective channel for a low-risk start.</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h4 class="text-xl font-bold text-center mb-4">Consumer Focus</h4>
+                    <div class="chart-container">
+                        <canvas id="consumerFocusChart"></canvas>
+                    </div>
+                    <p class="text-center text-sm text-gray-600 mt-4">Eco-friendliness and natural ingredients are key purchasing drivers for a significant portion of Russian consumers, as evidenced by the success of brands like Synergetic.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h4 class="text-xl font-bold text-center mb-4">Competitive Landscape: Price Segments</h4>
+                     <div class="chart-container">
+                        <canvas id="competitorLandscapeChart"></canvas>
+                    </div>
+                    <p class="text-center text-sm text-gray-600 mt-4">The market is polarized between mass-market brands and functional eco-products. There is an unoccupied "premium-eco" niche, perfectly suited for the "Ecodion" brand.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="strategy-models" class="mb-12">
+            <h3 class="text-3xl font-bold text-center mb-8 text-[#071013]">Three Market Entry Models</h3>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+                <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col">
+                    <h4 class="text-xl font-bold text-center mb-4 text-[#00A9E0]">Model A: B2C via E-commerce</h4>
+                    <p class="text-center text-sm text-gray-600 mb-6">A low-risk market test to build initial brand awareness.</p>
+                    <div class="flex-grow flex flex-col justify-center">
+                        <div class="flowchart-node">Worldchem</div>
+                        <div class="flowchart-arrow">↓</div>
+                        <div class="flowchart-node">3PL Fulfillment in Russia</div>
+                        <div class="flowchart-arrow">↓</div>
+                        <div class="flowchart-node">Marketplaces (Ozon, WB)</div>
+                        <div class="flowchart-arrow">↓</div>
+                        <div class="flowchart-node bg-[#00A9E0] text-white">End Consumer</div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col border-4 border-[#F44174]">
+                     <h4 class="text-xl font-bold text-center mb-4 text-[#F44174]">Model C: B2B Raw Material Supply (KEY)</h4>
+                    <p class="text-center text-sm text-gray-600 mb-6">Capitalizing on core strength and solving a market shortage.</p>
+                     <div class="flex-grow flex flex-col justify-center">
+                        <div class="flowchart-node">Worldchem (Raw Material Production)</div>
+                        <div class="flowchart-arrow">↓</div>
+                        <div class="flowchart-node">Direct Shipments</div>
+                        <div class="flowchart-arrow">↓</div>
+                        <div class="flowchart-node">Russian Manufacturers (Nefis, Synergetic, etc.)</div>
+                        <div class="flowchart-arrow">↓</div>
+                        <div class="flowchart-node bg-[#F44174] text-white">Entire Russian Market</div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col">
+                    <h4 class="text-xl font-bold text-center mb-4 text-[#FFC700]">Model B: B2B OEM/Private Label</h4>
+                    <p class="text-center text-sm text-gray-600 mb-6">Partnering with retailers to produce under their brands.</p>
+                     <div class="flex-grow flex flex-col justify-center">
+                        <div class="flowchart-node">Worldchem (R&D + Production)</div>
+                        <div class="flowchart-arrow">↓</div>
+                        <div class="flowchart-node">Private Label Development</div>
+                        <div class="flowchart-arrow">↓</div>
+                        <div class="flowchart-node">Major Retailers (X5, Magnit)</div>
+                        <div class="flowchart-arrow">↓</div>
+                        <div class="flowchart-node bg-[#FFC700] text-white">Retailer's Customers</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="financial-model" class="mb-12">
+            <h3 class="text-3xl font-bold text-center mb-8 text-[#071013]">Financial Model: Marketplace Potential</h3>
+            <p class="max-w-3xl mx-auto text-center text-lg text-gray-600 mb-8">
+                To assess profitability, we'll focus on a lightweight, high-margin product: "Ecodion" fabric perfume (100 ml). This model demonstrates the potential earnings per unit when sold on Russian marketplaces.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h4 class="text-xl font-bold text-center mb-4">Retail Price Structure</h4>
+                    <div class="chart-container">
+                        <canvas id="financialModelChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h4 class="text-xl font-bold text-center mb-4">Unit Economics (Forecast)</h4>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex justify-between items-center"><span>Retail Price:</span> <span class="font-bold text-lg">750 ₽ ($10.00)</span></li>
+                        <li class="flex justify-between items-center border-t pt-2"><span>Cost in Russia (incl. logistics):</span> <span>-225 ₽ ($3.00)</span></li>
+                        <li class="flex justify-between items-center"><span>Marketplace Commission (25%):</span> <span>-187.5 ₽ ($2.50)</span></li>
+                        <li class="flex justify-between items-center"><span>Marketplace Logistics (FBO):</span> <span>-60 ₽ ($0.80)</span></li>
+                        <li class="flex justify-between items-center"><span>Marketing & Promotion (10%):</span> <span>-75 ₽ ($1.00)</span></li>
+                        <li class="flex justify-between items-center"><span>Taxes & Other Expenses (5%):</span> <span>-37.5 ₽ ($0.50)</span></li>
+                        <li class="flex justify-between items-center border-t-2 border-green-500 pt-3 mt-3">
+                            <span class="font-bold text-green-600 text-lg">Net Profit:</span>
+                            <span class="font-extrabold text-green-600 text-xl">165 ₽ ($2.20)</span>
+                        </li>
+                    </ul>
+                    <div class="mt-6 text-center bg-green-50 p-4 rounded-lg">
+                        <p class="text-lg font-semibold text-green-800">Selling just 1,000 units per month can generate <span class="font-bold">~165,000 ₽ ($2,200)</span> in net profit, demonstrating the high profitability of the chosen niche.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="competitive-example" class="mb-12">
+            <h3 class="text-3xl font-bold text-center mb-8 text-[#071013]">Positioning Example: Ecodion vs. Competitor</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="competitor-card border-t-4 border-[#00A9E0]">
+                    <img src="https://placehold.co/300x300/E0F2FE/071013?text=ECODION" alt="Ecodion Fabric Perfume" class="mx-auto mb-4 rounded-lg">
+                    <h4 class="text-xl font-bold mb-2">ECODION Fabric Perfume</h4>
+                    <p class="text-sm font-semibold text-blue-600 bg-blue-100 rounded-full py-1 px-3 inline-block mb-4">Premium / Lifestyle</p>
+                    <ul class="text-left space-y-2 text-gray-600">
+                        <li><span class="font-bold">Differentiation:</span> Unique 'Tea Osmanthus' scent, minimalist design, 'K-Brand' effect.</li>
+                        <li><span class="font-bold">Audience:</span> Consumers who value aesthetics, uniqueness, and status.</li>
+                        <li><span class="font-bold">Price:</span> High (750 ₽)</li>
+                    </ul>
+                </div>
+                <div class="competitor-card border-t-4 border-gray-400">
+                    <img src="https://placehold.co/300x300/F3F4F6/6B7280?text=SYNERGETIC" alt="Synergetic Aroma Spray" class="mx-auto mb-4 rounded-lg">
+                    <h4 class="text-xl font-bold mb-2">SYNERGETIC Aroma Spray</h4>
+                    <p class="text-sm font-semibold text-gray-600 bg-gray-200 rounded-full py-1 px-3 inline-block mb-4">Functionality / Eco</p>
+                     <ul class="text-left space-y-2 text-gray-600">
+                        <li><span class="font-bold">Differentiation:</span> Hypoallergenic, widely available, familiar scents (lavender, citrus).</li>
+                        <li><span class="font-bold">Audience:</span> Families, eco-conscious consumers looking for a safe product.</li>
+                        <li><span class="font-bold">Price:</span> Medium (350-450 ₽)</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="max-w-3xl mx-auto text-center text-md text-gray-600 mt-8">
+                **Conclusion:** Ecodion does not compete with Synergetic on price but creates its own category. The customer pays not just for odor elimination, but for a unique perfume experience, aesthetics, and belonging to the trendy 'K-Brand', which fully justifies the premium price and high margin.
+            </p>
+        </section>
+
+        <section id="lightweight-product-ideas" class="mb-12">
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <h3 class="text-3xl font-bold text-center mb-4 text-[#071013]">Pilot Launch Idea: Fabric Perfume as a "Trojan Horse"</h3>
+                <p class="text-center text-lg text-gray-600 mb-8 max-w-3xl mx-auto">
+                    "Ecodion" fabric and linen perfume is the perfect product for the first step into the market. It's lightweight, which reduces logistics costs, has a high margin, and appeals to emotional rather than rational purchasing motives. It's not just a household chemical, but a lifestyle element, which makes it easy to stand out from competitors.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-xl font-semibold mb-3 text-gray-800">Key Advantages:</h4>
+                        <ul class="space-y-3 list-disc list-inside text-gray-700">
+                            <li><span class="font-bold">Low Logistics Cost:</span> Small weight and volume significantly reduce shipping costs from Korea and fulfillment within Russia.</li>
+                            <li><span class="font-bold">High Perceived Value:</span> A unique scent and stylish design allow for setting a premium price.</li>
+                            <li><span class="font-bold">Impulse Purchase:</span> It's an emotional product that's easy to add to the cart, unlike heavy laundry detergent.</li>
+                            <li><span class="font-bold">"K-Beauty" Effect:</span> A product at the intersection of cosmetics and household chemicals, allowing maximum leverage of the Korean brand power.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-semibold mb-3 text-gray-800">Marketing Ideas:</h4>
+                        <ul class="space-y-3 list-disc list-inside text-gray-700">
+                             <li><span class="font-bold">"The Scent of Your Wardrobe":</span> Positioning as a clothing accessory, not just an air freshener.</li>
+                            <li><span class="font-bold">Collaborations with Fashion Bloggers:</span> Integrating the product into fashion reviews and wardrobe organization content.</li>
+                            <li><span class="font-bold">Creating Bundles:</span> "Fabric Perfume + Fabric Softener" kits to increase the average order value.</li>
+                            <li><span class="font-bold">Content Marketing:</span> Articles and videos on "How to create a capsule wardrobe with the perfect scent."</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="roadmap" class="mb-12">
+            <h3 class="text-3xl font-bold text-center mb-8 text-[#071013]">Roadmap: A Phased Plan</h3>
+            <div class="relative border-l-4 border-gray-200 pl-6">
+                <div class="mb-10">
+                    <div class="absolute w-6 h-6 bg-[#00A9E0] rounded-full -left-3.5 border-4 border-white"></div>
+                    <div class="pl-4">
+                        <p class="font-bold text-lg text-[#00A9E0]">Phase 1 (0-6 Months): Foundation and Seeding</p>
+                        <ul class="list-disc list-inside mt-2 text-gray-700">
+                            <li>Start certification (State Registration Certificate) for 5-7 pilot SKUs.</li>
+                            <li>Launch sales on marketplaces via a 3PL operator.</li>
+                            <li>Establish initial contact with B2B targets.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mb-10">
+                    <div class="absolute w-6 h-6 bg-[#F44174] rounded-full -left-3.5 border-4 border-white"></div>
+                    <div class="pl-4">
+                        <p class="font-bold text-lg text-[#F44174]">Phase 2 (6-18 Months): Scaling and Partnership</p>
+                        <ul class="list-disc list-inside mt-2 text-gray-700">
+                            <li>Analyze marketplace data and optimize the product range.</li>
+                            <li>Secure the first major B2B contract (raw material supply or Private Label).</li>
+                            <li>Begin searching for a national distributor for B2C.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="absolute w-6 h-6 bg-[#FFC700] rounded-full -left-3.5 border-4 border-white"></div>
+                    <div class="pl-4">
+                        <p class="font-bold text-lg text-[#FFC700]">Phase 3 (18+ Months): Brand Building</p>
+                        <ul class="list-disc list-inside mt-2 text-gray-700">
+                            <li>Invest in digital marketing for successful B2C lines.</li>
+                            <li>Consider localizing packaging and formulations.</li>
+                            <li>Evaluate the feasibility of opening a representative office in Russia.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="proposal" class="my-12">
+            <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-2xl p-8 border-t-8 border-[#00A9E0]">
+                <h3 class="text-3xl font-extrabold text-center mb-4 text-[#071013]">Our Proposal</h3>
+                <p class="text-center text-lg text-gray-700 mb-6">
+                    My experience includes the successful turnkey launch of a marketplace division for a Russian household chemicals plant, as well as collaboration with two other brands in this sphere. I have deep expertise in all aspects: from operations to content creation and sales strategy, which allows me to guarantee results.
+                </p>
+                <p class="text-center text-lg text-gray-700 mb-6">
+                    We propose to become your exclusive partner for launching the ECODION brand in Russia. We take care of everything: from finding distributors to marketing and brand building.
+                </p>
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 text-center">
+                    <p class="text-xl font-semibold text-gray-800">
+                        We start with a 3-month 'pilot launch' costing <span class="text-2xl font-bold text-[#F44174]">$15,000</span> to secure initial sales and prove the effectiveness of our model.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white mt-12 py-6">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 Worldchem Strategic Analysis. All rights reserved.</p>
+            <p class="text-sm text-gray-400 mt-2">This infographic is for strategic planning purposes only.</p>
+        </div>
+    </footer>
+
+    <script>
+        function wrapLabel(str, maxWidth) {
+            if (str.length <= maxWidth) {
+                return str;
+            }
+            const words = str.split(' ');
+            let lines = [];
+            let currentLine = words[0];
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + ' ' + words[i]).length > maxWidth) {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                } else {
+                    currentLine += ' ' + words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+        
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+
+        const vibrantPalette = {
+            blue: '#00A9E0',
+            pink: '#F44174',
+            yellow: '#FFC700',
+            dark: '#071013',
+            grey: '#6B7280',
+            green: '#10B981'
+        };
+
+        const consumerFocusCtx = document.getElementById('consumerFocusChart').getContext('2d');
+        new Chart(consumerFocusCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Eco-friendliness', 'Price', 'Brand', 'Effectiveness'],
+                datasets: [{
+                    label: 'Consumer Focus',
+                    data: [45, 25, 15, 15],
+                    backgroundColor: [
+                        vibrantPalette.blue,
+                        vibrantPalette.pink,
+                        vibrantPalette.yellow,
+                        vibrantPalette.grey
+                    ],
+                    borderColor: '#FFFFFF',
+                    borderWidth: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    },
+                    tooltip: {
+                        callbacks: {
+                           title: tooltipTitleCallback
+                        }
+                    }
+                }
+            }
+        });
+
+        const competitorLandscapeCtx = document.getElementById('competitorLandscapeChart').getContext('2d');
+        const originalLabelsEn = ['Bref/Domestos', 'Nefis Cosmetics', 'Synergetic', 'LION (Korea)', 'Niche for Ecodion'];
+        const wrappedLabelsEn = originalLabelsEn.map(label => wrapLabel(label, 16));
+
+        new Chart(competitorLandscapeCtx, {
+            type: 'bar',
+            data: {
+                labels: wrappedLabelsEn,
+                datasets: [{
+                    label: 'Price Segment (conditional)',
+                    data: [3, 2, 5, 6, 8],
+                    backgroundColor: [
+                        vibrantPalette.grey,
+                        '#A0AEC0',
+                        vibrantPalette.blue,
+                        '#4299E1',
+                        vibrantPalette.pink
+                    ],
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Conditional Price Level (1-Low, 10-Premium)'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                }
+            }
+        });
+
+        const financialModelCtx = document.getElementById('financialModelChart').getContext('2d');
+        new Chart(financialModelCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Net Profit', 'Cost Price', 'MP Commission', 'MP Logistics', 'Marketing', 'Other Expenses'],
+                datasets: [{
+                    label: 'Price Structure',
+                    data: [2.20, 3.00, 2.50, 0.80, 1.00, 0.50],
+                    backgroundColor: [
+                        vibrantPalette.green,
+                        vibrantPalette.grey,
+                        vibrantPalette.pink,
+                        vibrantPalette.yellow,
+                        vibrantPalette.blue,
+                        '#D1D5DB'
+                    ],
+                    borderColor: '#FFFFFF',
+                    borderWidth: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    },
+                    tooltip: {
+                        callbacks: {
+                           title: tooltipTitleCallback,
+                           label: function(context) {
+                                let label = context.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed !== null) {
+                                    label += new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(context.parsed);
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
