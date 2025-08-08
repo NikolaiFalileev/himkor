@@ -71,12 +71,11 @@
             justify-content: center;
             margin: 0.5rem 0;
         }
-        .competitor-card {
+        .material-card {
             background-color: white;
             border-radius: 0.75rem;
             padding: 1.5rem;
             box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-            text-align: center;
         }
     </style>
 </head>
@@ -226,91 +225,66 @@
             </div>
         </section>
 
-        <section id="financial-model" class="mb-12">
-            <h3 class="text-3xl font-bold text-center mb-8 text-[#071013]">Financial Model: Marketplace Potential</h3>
+        <section id="raw-material-opportunity" class="mb-12">
+            <h3 class="text-3xl font-bold text-center mb-8 text-[#071013]">The Raw Material Gap: A Multi-Million Dollar Opportunity</h3>
             <p class="max-w-3xl mx-auto text-center text-lg text-gray-600 mb-8">
-                To assess profitability, we'll focus on a lightweight, high-margin product: "Ecodion" fabric perfume (100 ml). This model demonstrates the potential earnings per unit when sold on Russian marketplaces.
+                Due to supply chain disruptions, Russian manufacturers have an urgent need for reliable suppliers of high-quality chemical components. This is Worldchem's most significant opportunity. Below is an estimate of the potential annual demand from just a single mid-sized Russian manufacturer.
             </p>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                <div class="bg-white rounded-lg shadow-md p-6">
-                    <h4 class="text-xl font-bold text-center mb-4">Retail Price Structure</h4>
-                    <div class="chart-container">
-                        <canvas id="financialModelChart"></canvas>
-                    </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="material-card">
+                    <h4 class="text-xl font-bold text-blue-600 mb-2">Surfactants (Anionic/Non-ionic)</h4>
+                    <p class="text-gray-600 mb-4">The core cleaning agents for all detergents. Demand is constant and high-volume.</p>
+                    <div class="text-2xl font-extrabold text-gray-800">$5M - $8M</div>
+                    <div class="text-sm text-gray-500">Potential Annual Demand</div>
                 </div>
-                <div class="bg-white rounded-lg shadow-md p-6">
-                    <h4 class="text-xl font-bold text-center mb-4">Unit Economics (Forecast)</h4>
-                    <ul class="space-y-3 text-gray-700">
-                        <li class="flex justify-between items-center"><span>Retail Price:</span> <span class="font-bold text-lg">750 ₽ ($10.00)</span></li>
-                        <li class="flex justify-between items-center border-t pt-2"><span>Cost in Russia (incl. logistics):</span> <span>-225 ₽ ($3.00)</span></li>
-                        <li class="flex justify-between items-center"><span>Marketplace Commission (25%):</span> <span>-187.5 ₽ ($2.50)</span></li>
-                        <li class="flex justify-between items-center"><span>Marketplace Logistics (FBO):</span> <span>-60 ₽ ($0.80)</span></li>
-                        <li class="flex justify-between items-center"><span>Marketing & Promotion (10%):</span> <span>-75 ₽ ($1.00)</span></li>
-                        <li class="flex justify-between items-center"><span>Taxes & Other Expenses (5%):</span> <span>-37.5 ₽ ($0.50)</span></li>
-                        <li class="flex justify-between items-center border-t-2 border-green-500 pt-3 mt-3">
-                            <span class="font-bold text-green-600 text-lg">Net Profit:</span>
-                            <span class="font-extrabold text-green-600 text-xl">165 ₽ ($2.20)</span>
-                        </li>
-                    </ul>
-                    <div class="mt-6 text-center bg-green-50 p-4 rounded-lg">
-                        <p class="text-lg font-semibold text-green-800">Selling just 1,000 units per month can generate <span class="font-bold">~165,000 ₽ ($2,200)</span> in net profit, demonstrating the high profitability of the chosen niche.</p>
-                    </div>
+                <div class="material-card">
+                    <h4 class="text-xl font-bold text-green-600 mb-2">Specialty Polymers & Enzymes</h4>
+                    <p class="text-gray-600 mb-4">High-tech ingredients for advanced formulas (e.g., stain removal, color protection).</p>
+                    <div class="text-2xl font-extrabold text-gray-800">$2M - $4M</div>
+                    <div class="text-sm text-gray-500">Potential Annual Demand</div>
                 </div>
-            </div>
-        </section>
-
-        <section id="competitive-example" class="mb-12">
-            <h3 class="text-3xl font-bold text-center mb-8 text-[#071013]">Positioning Example: Ecodion vs. Competitor</h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="competitor-card border-t-4 border-[#00A9E0]">
-                    <img src="https://placehold.co/300x300/E0F2FE/071013?text=ECODION" alt="Ecodion Fabric Perfume" class="mx-auto mb-4 rounded-lg">
-                    <h4 class="text-xl font-bold mb-2">ECODION Fabric Perfume</h4>
-                    <p class="text-sm font-semibold text-blue-600 bg-blue-100 rounded-full py-1 px-3 inline-block mb-4">Premium / Lifestyle</p>
-                    <ul class="text-left space-y-2 text-gray-600">
-                        <li><span class="font-bold">Differentiation:</span> Unique 'Tea Osmanthus' scent, minimalist design, 'K-Brand' effect.</li>
-                        <li><span class="font-bold">Audience:</span> Consumers who value aesthetics, uniqueness, and status.</li>
-                        <li><span class="font-bold">Price:</span> High (750 ₽)</li>
-                    </ul>
-                </div>
-                <div class="competitor-card border-t-4 border-gray-400">
-                    <img src="https://placehold.co/300x300/F3F4F6/6B7280?text=SYNERGETIC" alt="Synergetic Aroma Spray" class="mx-auto mb-4 rounded-lg">
-                    <h4 class="text-xl font-bold mb-2">SYNERGETIC Aroma Spray</h4>
-                    <p class="text-sm font-semibold text-gray-600 bg-gray-200 rounded-full py-1 px-3 inline-block mb-4">Functionality / Eco</p>
-                     <ul class="text-left space-y-2 text-gray-600">
-                        <li><span class="font-bold">Differentiation:</span> Hypoallergenic, widely available, familiar scents (lavender, citrus).</li>
-                        <li><span class="font-bold">Audience:</span> Families, eco-conscious consumers looking for a safe product.</li>
-                        <li><span class="font-bold">Price:</span> Medium (350-450 ₽)</li>
-                    </ul>
+                <div class="material-card">
+                    <h4 class="text-xl font-bold text-pink-600 mb-2">Premium Fragrances & Bases</h4>
+                    <p class="text-gray-600 mb-4">Key differentiators for premium and lifestyle products. High-margin components.</p>
+                    <div class="text-2xl font-extrabold text-gray-800">$1M - $3M</div>
+                    <div class="text-sm text-gray-500">Potential Annual Demand</div>
                 </div>
             </div>
             <p class="max-w-3xl mx-auto text-center text-md text-gray-600 mt-8">
-                **Conclusion:** Ecodion does not compete with Synergetic on price but creates its own category. The customer pays not just for odor elimination, but for a unique perfume experience, aesthetics, and belonging to the trendy 'K-Brand', which fully justifies the premium price and high margin.
+                **Conclusion:** By becoming a key B2B supplier, Worldchem can secure stable, high-volume contracts that are less sensitive to marketing costs and brand recognition, leveraging its core R&D and production strengths.
             </p>
         </section>
 
-        <section id="lightweight-product-ideas" class="mb-12">
+        <section id="test-flight-results" class="mb-12">
             <div class="bg-white rounded-lg shadow-lg p-8">
-                <h3 class="text-3xl font-bold text-center mb-4 text-[#071013]">Pilot Launch Idea: Fabric Perfume as a "Trojan Horse"</h3>
+                <h3 class="text-3xl font-bold text-center mb-2 text-[#071013]">Results of the "Test Flight" (First 90 Days)</h3>
                 <p class="text-center text-lg text-gray-600 mb-8 max-w-3xl mx-auto">
-                    "Ecodion" fabric and linen perfume is the perfect product for the first step into the market. It's lightweight, which reduces logistics costs, has a high margin, and appeals to emotional rather than rational purchasing motives. It's not just a household chemical, but a lifestyle element, which makes it easy to stand out from competitors.
+                    Our joint goal: Sign 1 distribution contract and receive the first order for at least $50,000.
                 </p>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div>
-                        <h4 class="text-xl font-semibold mb-3 text-gray-800">Key Advantages:</h4>
-                        <ul class="space-y-3 list-disc list-inside text-gray-700">
-                            <li><span class="font-bold">Low Logistics Cost:</span> Small weight and volume significantly reduce shipping costs from Korea and fulfillment within Russia.</li>
-                            <li><span class="font-bold">High Perceived Value:</span> A unique scent and stylish design allow for setting a premium price.</li>
-                            <li><span class="font-bold">Impulse Purchase:</span> It's an emotional product that's easy to add to the cart, unlike heavy laundry detergent.</li>
-                            <li><span class="font-bold">"K-Beauty" Effect:</span> A product at the intersection of cosmetics and household chemicals, allowing maximum leverage of the Korean brand power.</li>
+                <p class="text-center text-xl font-semibold text-gray-800 mb-6">My guaranteed deliverables to achieve this goal:</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="border-t-4 border-blue-500 pt-4">
+                        <h4 class="text-lg font-bold mb-3">Month 1: Foundation & Strategy</h4>
+                        <ul class="space-y-2 list-disc list-inside text-gray-700">
+                            <li>In-depth analysis report of the Russian market and competitors (15-20 slides).</li>
+                            <li>Database of 50+ target distributors, importers, and HoReCa networks.</li>
+                            <li>Shortlist of 10 "ideal" partners with a full profile for each.</li>
                         </ul>
                     </div>
-                    <div>
-                        <h4 class="text-xl font-semibold mb-3 text-gray-800">Marketing Ideas:</h4>
-                        <ul class="space-y-3 list-disc list-inside text-gray-700">
-                             <li><span class="font-bold">"The Scent of Your Wardrobe":</span> Positioning as a clothing accessory, not just an air freshener.</li>
-                            <li><span class="font-bold">Collaborations with Fashion Bloggers:</span> Integrating the product into fashion reviews and wardrobe organization content.</li>
-                            <li><span class="font-bold">Creating Bundles:</span> "Fabric Perfume + Fabric Softener" kits to increase the average order value.</li>
-                            <li><span class="font-bold">Content Marketing:</span> Articles and videos on "How to create a capsule wardrobe with the perfect scent."</li>
+                    <div class="border-t-4 border-pink-500 pt-4">
+                        <h4 class="text-lg font-bold mb-3">Month 2: Outreach & Negotiation</h4>
+                        <ul class="space-y-2 list-disc list-inside text-gray-700">
+                            <li>Conduct an outreach campaign: at least 20 personalized contacts with owners and purchasing directors.</li>
+                            <li>Hold a minimum of 5 initial negotiations (qualification calls).</li>
+                            <li>Weekly report on negotiation status.</li>
+                        </ul>
+                    </div>
+                    <div class="border-t-4 border-green-500 pt-4">
+                        <h4 class="text-lg font-bold mb-3">Month 3: Finalization & Closing</h4>
+                        <ul class="space-y-2 list-disc list-inside text-gray-700">
+                            <li>Conduct 2-3 "second-level" meetings with the most interested candidates.</li>
+                            <li>Prepare and agree on a final commercial offer for 1-2 finalists.</li>
+                            <li>Final report with a recommendation for selecting an exclusive partner and a step-by-step plan for further action.</li>
                         </ul>
                     </div>
                 </div>
@@ -502,51 +476,6 @@
             }
         });
 
-        const financialModelCtx = document.getElementById('financialModelChart').getContext('2d');
-        new Chart(financialModelCtx, {
-            type: 'doughnut',
-            data: {
-                labels: ['Net Profit', 'Cost Price', 'MP Commission', 'MP Logistics', 'Marketing', 'Other Expenses'],
-                datasets: [{
-                    label: 'Price Structure',
-                    data: [2.20, 3.00, 2.50, 0.80, 1.00, 0.50],
-                    backgroundColor: [
-                        vibrantPalette.green,
-                        vibrantPalette.grey,
-                        vibrantPalette.pink,
-                        vibrantPalette.yellow,
-                        vibrantPalette.blue,
-                        '#D1D5DB'
-                    ],
-                    borderColor: '#FFFFFF',
-                    borderWidth: 4
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        position: 'bottom',
-                    },
-                    tooltip: {
-                        callbacks: {
-                           title: tooltipTitleCallback,
-                           label: function(context) {
-                                let label = context.label || '';
-                                if (label) {
-                                    label += ': ';
-                                }
-                                if (context.parsed !== null) {
-                                    label += new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(context.parsed);
-                                }
-                                return label;
-                            }
-                        }
-                    }
-                }
-            }
-        });
     </script>
 </body>
 </html>
